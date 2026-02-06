@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edgistify Prospecting Navigator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1F4E78;
+            --primary-light: #2E75B5;
+            --accent: #00B4D8;
+            --success: #06D6A0;
+            --warning: #FFB627;
+            --danger: #EF476F;
+            --bg: #F8FAFB;
+            --surface: #FFFFFF;
+            --text: #1A2332;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --shadow: rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(0, 180, 216, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(31, 78, 120, 0.05) 0%, transparent 50%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 2.5rem 2rem;
+            margin: -2rem -2rem 2rem -2rem;
+            border-radius: 0 0 24px 24px;
+            box-shadow: 0 8px 24px var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        h1 {
+            font-family: 'Darker Grotesque', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+            position: relative;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 400;
+            position: relative;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 24px var(--shadow);
+            transform: translateY(-2px);
+        }
+
+        .card h2 {
+            font-family: 'Darker Grotesque', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card h3 {
+            font-family: 'Darker Grotesque', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary-light);
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .selector-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .selector-label {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.75rem;
+            display: block;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .radio-option {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .radio-option label {
+            display: block;
+            padding: 0.875rem 1rem;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .radio-option label:hover {
+            border-color: var(--primary);
+            background: #F0F7FC;
+        }
+
+        .radio-option input[type="radio"]:checked + label:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        }
+
+        .pain-point-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(to bottom, #FAFBFC 0%, #FFFFFF 100%);
+            border-left: 4px solid var(--primary-light);
+            border-radius: 12px;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .area-title {
+            font-family: 'Darker Grotesque', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .area-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .pain-points-list, .questions-list {
+            margin-bottom: 1.25rem;
+        }
+
+        .pain-points-list h4, .questions-list h4 {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pain-points-list ul, .questions-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .pain-points-list li, .questions-list li {
+            padding: 0.5rem 0 0.5rem 1.75rem;
+            position: relative;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .pain-points-list li::before {
+            content: '◆';
+            position: absolute;
+            left: 0.5rem;
+            color: var(--danger);
+            font-size: 0.8rem;
+        }
+
+        .questions-list li {
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 8px;
+            padding: 0.75rem 0.75rem 0.75rem 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .questions-list li::before {
+            content: '?';
+            position: absolute;
+            left: 0.75rem;
+            color: white;
+            background: var(--accent);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .questions-list li:hover {
+            background: #EEF6FB;
+            color: var(--text);
+            transform: translateX(4px);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state svg {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 1.5rem;
+            opacity: 0.3;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px var(--shadow);
+            transition: transform 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-value {
+            font-family: 'Darker Grotesque', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .log-entry {
+            background: var(--bg);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            border-left: 3px solid var(--success);
+            transition: all 0.2s ease;
+        }
+
+        .log-entry:hover {
+            background: #EEF6FB;
+            transform: translateX(4px);
+        }
+
+        .log-entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .log-entry-category {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .log-entry-time {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .log-entry-pain {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(31, 78, 120, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(31, 78, 120, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--text);
+            border: 2px solid var(--border);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            background: #F0F7FC;
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: var(--accent);
+            color: white;
+        }
+
+        .badge-category-d { background: #EF476F; }
+        .badge-category-c { background: #FFB627; }
+        .badge-category-b { background: #00B4D8; }
+        .badge-category-a { background: #06D6A0; }
+
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            background-color: var(--text);
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+            padding: 0.5rem;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            width: 200px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .no-data {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 2rem;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Prospecting Navigator</h1>
+            <p class="subtitle">Intelligent discovery guide for identifying pain points and closing deals</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="totalScenarios">0</div>
+                <div class="stat-label">Scenarios Viewed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="painPointsLogged">0</div>
+                <div class="stat-label">Pain Points Identified</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="sessionsCount">0</div>
+                <div class="stat-label">Active Sessions</div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="card">
+                <h2>🎛️ Configure Prospect</h2>
+                
+                <div class="selector-group">
+                    <label class="selector-label">Client Category (by ARR)</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="cat-d" name="category" value="D">
+                            <label for="cat-d">Category D (&lt; ₹10 Cr)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="cat-c" name="category" value="C">
+                            <label for="cat-c">Category C (₹10-50 Cr)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="cat-b" name="category" value="B">
+                            <label for="cat-b">Category B (₹50-100 Cr)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="cat-a" name="category" value="A">
+                            <label for="cat-a">Category A (&gt; ₹100 Cr)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="selector-group">
+                    <label class="selector-label">Persona / Role</label>
+                    <div class="radio-group" id="personaOptions">
+                        <p class="no-data">Please select a category first</p>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn" onclick="loadScenario()">Load Scenario</button>
+                    <button class="btn btn-secondary" onclick="resetForm()">Reset</button>
+                </div>
+
+                <h3>📊 Recent Activity</h3>
+                <div id="activityLog">
+                    <p class="no-data">No activity yet</p>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-secondary" onclick="exportData()">Export Usage Data</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>💡 Discovery Questions & Pain Points</h2>
+                <div id="scenarioContent">
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                        </svg>
+                        <h3>Select a category and persona to begin</h3>
+                        <p>Choose the prospect's client category and their role to see relevant pain points and probing questions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data structure (same as in the Word document)
+        const painPointData = {
+            D: {
+                founders: [
+                    {
+                        area: "Warehouse Operations",
+                        icon: "📦",
+                        painPoints: [
+                            "No formal WMS, using Excel or basic software",
+                            "Difficulty tracking inventory across locations",
+                            "High picking and packing errors",
+                            "Space utilization inefficiency",
+                            "Manual reconciliation processes"
+                        ],
+                        questions: [
+                            "How are you currently managing inventory across your warehouses?",
+                            "What percentage of orders have picking errors?",
+                            "How long does it take to locate products in your warehouse?",
+                            "Are you experiencing stockouts despite having inventory?",
+                            "How do you track inventory across multiple marketplaces?"
+                        ]
+                    },
+                    {
+                        area: "Fulfillment",
+                        icon: "📮",
+                        painPoints: [
+                            "Inability to handle peak season volumes",
+                            "Limited fulfillment locations (1-2 cities)",
+                            "High cost per shipment",
+                            "Slow order processing time",
+                            "Returns management challenges"
+                        ],
+                        questions: [
+                            "What happens to your delivery times during festive seasons?",
+                            "How many warehouses do you currently operate from?",
+                            "What is your current cost per order fulfilled?",
+                            "How long does it take from order placement to dispatch?",
+                            "What percentage of your orders are returned, and how do you handle them?"
+                        ]
+                    },
+                    {
+                        area: "Last Mile Delivery",
+                        icon: "🚚",
+                        painPoints: [
+                            "Dependence on single courier partner",
+                            "High delivery costs for remote areas",
+                            "No control over delivery experience",
+                            "Limited delivery slots/options",
+                            "Poor customer communication"
+                        ],
+                        questions: [
+                            "How many courier partners are you currently working with?",
+                            "What are your delivery costs for metro vs. non-metro areas?",
+                            "How do customers track their orders currently?",
+                            "Do you offer same-day or next-day delivery?",
+                            "What is your average delivery time for metro cities?"
+                        ]
+                    },
+                    {
+                        area: "Technology",
+                        icon: "💻",
+                        painPoints: [
+                            "No integration between channels",
+                            "Manual order processing",
+                            "No real-time visibility",
+                            "Lack of data for decision making",
+                            "Multiple disconnected systems"
+                        ],
+                        questions: [
+                            "How do you manage orders from different marketplaces?",
+                            "Can you see your inventory levels in real-time?",
+                            "How much time does your team spend on manual data entry?",
+                            "What reports do you currently generate for business decisions?",
+                            "Are your warehouse, marketplace, and accounting systems connected?"
+                        ]
+                    }
+                ],
+                directors: [
+                    {
+                        area: "Warehouse Operations",
+                        icon: "📦",
+                        painPoints: [
+                            "Difficulty scaling operations",
+                            "Inconsistent warehouse standards",
+                            "High dependency on warehouse staff",
+                            "Lack of SOP standardization",
+                            "Unable to forecast capacity needs"
+                        ],
+                        questions: [
+                            "How do you plan warehouse capacity for growth?",
+                            "What happens when your warehouse manager is unavailable?",
+                            "Do you have documented SOPs for all warehouse processes?",
+                            "How do you ensure consistency across different warehouse shifts?",
+                            "What is your current warehouse utilization rate?"
+                        ]
+                    },
+                    {
+                        area: "Fulfillment",
+                        icon: "📮",
+                        painPoints: [
+                            "Cash flow tied up in inventory",
+                            "Inability to offer pan-India delivery",
+                            "High operational costs",
+                            "Limited flexibility in operations",
+                            "Difficulty managing seasonal demand"
+                        ],
+                        questions: [
+                            "How much working capital is locked in inventory?",
+                            "Which pin codes do you currently deliver to?",
+                            "What is your fixed vs. variable cost split in operations?",
+                            "Can you quickly add or reduce warehouse space based on demand?",
+                            "How do you plan for festive season inventory and capacity?"
+                        ]
+                    },
+                    {
+                        area: "Mid-Mile Logistics",
+                        icon: "🛣️",
+                        painPoints: [
+                            "High inter-city transfer costs",
+                            "Poor visibility of inventory in transit",
+                            "Damage during transportation",
+                            "Slow transfer between warehouses",
+                            "Inefficient routing"
+                        ],
+                        questions: [
+                            "How do you move inventory between your warehouses?",
+                            "What percentage of products get damaged during transfers?",
+                            "How long does it take to transfer stock between cities?",
+                            "Can you track shipments during inter-city movement?",
+                            "How do you decide which warehouse to stock which products?"
+                        ]
+                    },
+                    {
+                        area: "Technology",
+                        icon: "💻",
+                        painPoints: [
+                            "High upfront technology costs",
+                            "Lack of technical expertise in team",
+                            "Integration challenges with existing systems",
+                            "Limited budget for IT infrastructure",
+                            "Dependence on external vendors"
+                        ],
+                        questions: [
+                            "What is your annual technology budget for supply chain?",
+                            "Do you have in-house IT support for your systems?",
+                            "How often do your systems face downtime?",
+                            "What is the biggest technology challenge you face?",
+                            "Are you satisfied with your current technology vendor support?"
+                        ]
+                    }
+                ]
+            },
+            // Additional categories C, B, A would follow the same structure...
+            // For brevity, I'll include a representative sample
+            C: {
+                founders: [
+                    {
+                        area: "Warehouse Operations",
+                        icon: "📦",
+                        painPoints: [
+                            "Basic WMS but limited features",
+                            "Multi-location inventory complexity",
+                            "Growing team management challenges",
+                            "Quality control inconsistencies",
+                            "Scaling pains with current infrastructure"
+                        ],
+                        questions: [
+                            "What WMS are you currently using and what limitations do you face?",
+                            "How do you ensure quality consistency across locations?",
+                            "What challenges do you face managing warehouse teams?",
+                            "Are you planning to expand to new warehouse locations?",
+                            "What is your inventory accuracy level across warehouses?"
+                        ]
+                    },
+                    {
+                        area: "Fulfillment",
+                        icon: "📮",
+                        painPoints: [
+                            "Presence in 3-5 cities but need expansion",
+                            "Pressure to reduce delivery TAT",
+                            "Rising fulfillment costs",
+                            "Complexity in managing B2B and B2C together",
+                            "Need for value-added services"
+                        ],
+                        questions: [
+                            "What are your target cities for expansion?",
+                            "What is your current delivery TAT and target TAT?",
+                            "How are your fulfillment costs trending over time?",
+                            "What is the split between your B2B and B2C business?",
+                            "Do you need services like kitting, labeling, or gift wrapping?"
+                        ]
+                    },
+                    {
+                        area: "Last Mile Delivery",
+                        icon: "🚚",
+                        painPoints: [
+                            "Multiple courier partners but poor coordination",
+                            "Inconsistent delivery performance",
+                            "Need for hyperlocal delivery",
+                            "Limited same-day delivery capability",
+                            "High RTO (Return to Origin) rates"
+                        ],
+                        questions: [
+                            "How do you select courier partners for different zones?",
+                            "What is your RTO percentage and primary reasons?",
+                            "Do you offer same-day delivery in any cities?",
+                            "How do you handle delivery failures and re-attempts?",
+                            "What is your NDR (Non-Delivery Report) conversion rate?"
+                        ]
+                    },
+                    {
+                        area: "Technology",
+                        icon: "💻",
+                        painPoints: [
+                            "Partial integration across systems",
+                            "Need for advanced analytics",
+                            "Growing data management complexity",
+                            "Limited automation",
+                            "Scalability concerns with current tech stack"
+                        ],
+                        questions: [
+                            "What systems are currently integrated and which aren't?",
+                            "What business insights are you unable to get currently?",
+                            "How do you forecast demand and plan inventory?",
+                            "What manual processes would you like to automate first?",
+                            "Is your current technology able to scale with 2x-3x growth?"
+                        ]
+                    }
+                ],
+                directors: [
+                    {
+                        area: "Warehouse Operations",
+                        icon: "📦",
+                        painPoints: [
+                            "Need for multi-city warehouse network",
+                            "Compliance and safety requirements",
+                            "Staff training and retention",
+                            "Technology adoption across operations",
+                            "Performance measurement and improvement"
+                        ],
+                        questions: [
+                            "What is your warehouse expansion roadmap?",
+                            "How do you ensure compliance with safety regulations?",
+                            "What is your warehouse staff attrition rate?",
+                            "How do you measure warehouse productivity?",
+                            "What KPIs do you track for warehouse performance?"
+                        ]
+                    },
+                    {
+                        area: "Fulfillment",
+                        icon: "📮",
+                        painPoints: [
+                            "Need for omnichannel fulfillment",
+                            "Integration with new marketplaces",
+                            "Reverse logistics complexity",
+                            "Seasonal workforce management",
+                            "Quality vs. speed trade-offs"
+                        ],
+                        questions: [
+                            "Are you selling through quick commerce platforms?",
+                            "Which new marketplaces are you planning to launch on?",
+                            "What is your returns processing time?",
+                            "How do you manage temporary workforce during peak seasons?",
+                            "What is your order accuracy vs. processing speed balance?"
+                        ]
+                    },
+                    {
+                        area: "Mid-Mile Logistics",
+                        icon: "🛣️",
+                        painPoints: [
+                            "Building distributed inventory network",
+                            "Optimizing stock allocation",
+                            "Managing inter-warehouse transfers",
+                            "Reducing transit time between hubs",
+                            "Inventory planning across network"
+                        ],
+                        questions: [
+                            "How do you decide inventory distribution across locations?",
+                            "What is your average inter-warehouse transfer time?",
+                            "How often do you rebalance inventory across warehouses?",
+                            "What is the cost of stock transfers vs. direct delivery?",
+                            "Do you use any demand forecasting tools?"
+                        ]
+                    },
+                    {
+                        area: "Technology",
+                        icon: "💻",
+                        painPoints: [
+                            "Need for end-to-end visibility",
+                            "Advanced analytics and BI",
+                            "API integrations with partners",
+                            "Cloud vs. on-premise decisions",
+                            "Cybersecurity and data protection"
+                        ],
+                        questions: [
+                            "Can you track an order from placement to delivery in one system?",
+                            "What business intelligence tools do you use?",
+                            "How many API integrations do you currently maintain?",
+                            "Are you on cloud or on-premise infrastructure?",
+                            "How do you ensure data security in your operations?"
+                        ]
+                    }
+                ],
+                ecommerceHead: [
+                    {
+                        area: "Warehouse Operations",
+                        icon: "📦",
+                        painPoints: [
+                            "Marketplace compliance requirements",
+                            "Fast SKU movement tracking",
+                            "Product photography and cataloging support",
+                            "Batch and expiry management",
+                            "Quality inspection processes"
+                        ],
+                        questions: [
+                            "Do you face any compliance issues with marketplaces?",
+                            "How quickly can you identify your fastest and slowest moving SKUs?",
+                            "Do you need support with product images and catalog management?",
+                            "How do you handle products with expiry dates?",
+                            "What quality checks do you perform before dispatch?"
+                        ]
+                    },
+                    {
+                        area: "Fulfillment",
+                        icon: "📮",
+                        painPoints: [
+                            "Meeting marketplace SLAs",
+                            "Flash sale preparation and execution",
+                            "Quick commerce fulfillment requirements",
+                            "Peak season capacity planning",
+                            "Marketplace-specific packaging requirements"
+                        ],
+                        questions: [
+                            "What are your SLA adherence rates with different marketplaces?",
+                            "How do you prepare for flash sales or big billion day events?",
+                            "Are you on Blinkit, Swiggy Instamart, or Zepto?",
+                            "What was your highest daily order volume in the last year?",
+                            "Do different marketplaces have different packaging needs?"
+                        ]
+                    },
+                    {
+                        area: "Last Mile Delivery",
+                        icon: "🚚",
+                        painPoints: [
+                            "Meeting marketplace delivery promises",
+                            "Customer experience and feedback",
+                            "Cash on Delivery reconciliation",
+                            "Serviceability limitations",
+                            "Returns pickup and processing"
+                        ],
+                        questions: [
+                            "What percentage of orders meet promised delivery dates?",
+                            "What are your common customer complaints about delivery?",
+                            "What is your COD percentage and reconciliation time?",
+                            "Which pin codes are you unable to service currently?",
+                            "How quickly do you process returns?"
+                        ]
+                    },
+                    {
+                        area: "Technology",
+                        icon: "💻",
+                        painPoints: [
+                            "Marketplace integration challenges",
+                            "Real-time inventory sync",
+                            "Order management across channels",
+                            "Reporting and analytics needs",
+                            "Customer communication automation"
+                        ],
+                        questions: [
+                            "How many marketplaces are you integrated with?",
+                            "Do you face inventory overselling issues?",
+                            "Can you manage all marketplace orders from one dashboard?",
+                            "What reports do you wish you had but don't?",
+                            "How do you keep customers informed about their orders?"
+                        ]
+                    }
+                ]
+            },
+            B: {
+                vpSupplyChain: [
+                    {
+                        area: "Warehouse Operations",
+                        icon: "📦",
+                        painPoints: [
+                            "Network optimization and expansion strategy",
+                            "Standardization across multi-location operations",
+                            "Advanced WMS capabilities needed",
+                            "Automation and robotics evaluation",
+                            "Vendor management for 3PL partners"
+                        ],
+                        questions: [
+                            "What is your warehouse network strategy for the next 2 years?",
+                            "How do you ensure process standardization across locations?",
+                            "What advanced WMS features are you looking for?",
+                            "Have you evaluated automation or robotics for your warehouses?",
+                            "How do you manage and evaluate your 3PL partners?"
+                        ]
+                    },
+                    {
+                        area: "Fulfillment",
+                        icon: "📮",
+                        painPoints: [
+                            "Distributed order management",
+                            "Omnichannel inventory allocation",
+                            "Improving order-to-cash cycle",
+                            "Managing multi-category complexity",
+                            "Sustainability and packaging optimization"
+                        ],
+                        questions: [
+                            "How do you optimize which warehouse fulfills which order?",
+                            "How do you allocate inventory between online and offline channels?",
+                            "What is your current order-to-cash cycle time?",
+                            "How many product categories do you manage?",
+                            "What are your sustainability goals for packaging and operations?"
+                        ]
+                    },
+                    {
+                        area: "Mid-Mile Logistics",
+                        icon: "🛣️",
+                        painPoints: [
+                            "Network design and optimization",
+                            "Hub and spoke model efficiency",
+                            "Cross-docking operations",
+                            "Fleet management (owned vs. contracted)",
+                            "Route optimization and planning"
+                        ],
+                        questions: [
+                            "How is your distribution network designed?",
+                            "Are you using hub and spoke or direct distribution?",
+                            "Do you have cross-docking facilities?",
+                            "What is your owned vs. contracted fleet ratio?",
+                            "What tools do you use for route optimization?"
+                        ]
+                    },
+                    {
+                        area: "Last Mile Delivery",
+                        icon: "🚚",
+                        painPoints: [
+                            "Strategic carrier partnerships",
+                            "Delivery experience differentiation",
+                            "Hyperlocal and quick commerce pressure",
+                            "Returns logistics optimization",
+                            "Cost optimization without quality loss"
+                        ],
+                        questions: [
+                            "How do you structure your carrier partner agreements?",
+                            "What unique delivery experiences do you offer customers?",
+                            "What is your strategy for quick commerce (10-30 min delivery)?",
+                            "What percentage of orders are returns and what's the cost?",
+                            "How are you balancing delivery cost and service quality?"
+                        ]
+                    },
+                    {
+                        area: "Technology",
+                        icon: "💻",
+                        painPoints: [
+                            "Legacy system modernization",
+                            "Building vs. buying technology",
+                            "AI/ML for demand forecasting",
+                            "Supply chain control tower",
+                            "Integration with enterprise systems (SAP, Oracle)"
+                        ],
+                        questions: [
+                            "What legacy systems are holding back your growth?",
+                            "Are you building custom tech or using SaaS platforms?",
+                            "Are you using AI/ML for any supply chain functions?",
+                            "Do you have a control tower for end-to-end visibility?",
+                            "How well integrated are your SCM and ERP systems?"
+                        ]
+                    }
+                ],
+                directorOperations: [
+                    {
+                        area: "Warehouse Operations",
+                        icon: "📦",
+                        painPoints: [
+                            "Operational excellence programs",
+                            "Lean and Six Sigma implementation",
+                            "Warehouse automation ROI",
+                            "Multi-site coordination",
+                            "Disaster recovery and business continuity"
+                        ],
+                        questions: [
+                            "What operational excellence initiatives are you running?",
+                            "Have you implemented Lean or Six Sigma in warehouses?",
+                            "What is your expected ROI timeline for automation investments?",
+                            "How do you coordinate operations across multiple sites?",
+                            "What is your disaster recovery plan for warehouse disruptions?"
+                        ]
+                    },
+                    {
+                        area: "Fulfillment",
+                        icon: "📮",
+                        painPoints: [
+                            "Labor productivity optimization",
+                            "Seasonal demand volatility",
+                            "SLA compliance and penalties",
+                            "Complex product handling (fragile, perishable)",
+                            "Capacity utilization optimization"
+                        ],
+                        questions: [
+                            "What is your labor productivity trend over the last year?",
+                            "How much does demand vary between peak and non-peak seasons?",
+                            "What SLA penalties have you incurred recently?",
+                            "What special handling do your products require?",
+                            "What is your average warehouse capacity utilization?"
+                        ]
+                    },
+                    {
+                        area: "Mid-Mile Logistics",
+                        icon: "🛣️",
+                        painPoints: [
+                            "Transportation cost management",
+                            "Freight consolidation opportunities",
+                            "Transit damage and shrinkage",
+                            "Carrier performance management",
+                            "Cold chain requirements"
+                        ],
+                        questions: [
+                            "What is your transportation cost as a percentage of revenue?",
+                            "Are you consolidating shipments effectively?",
+                            "What is your transit damage and shrinkage rate?",
+                            "How do you measure and improve carrier performance?",
+                            "Do you need cold chain or temperature-controlled logistics?"
+                        ]
+                    },
+                    {
+                        area: "Last Mile Delivery",
+                        icon: "🚚",
+                        painPoints: [
+                            "First attempt delivery rate improvement",
+                            "Delivery slot management",
+                            "Customer communication excellence",
+                            "Returns processing efficiency",
+                            "Last mile cost reduction"
+                        ],
+                        questions: [
+                            "What is your first attempt delivery success rate?",
+                            "Do you offer scheduled delivery slots to customers?",
+                            "How do you communicate delivery updates to customers?",
+                            "What is your average returns processing time?",
+                            "What initiatives are you running to reduce last mile costs?"
+                        ]
+                    },
+                    {
+                        area: "Technology",
+                        icon: "💻",
+                        painPoints: [
+                            "Real-time operational dashboards",
+                            "Predictive analytics for planning",
+                            "Mobile solutions for field operations",
+                            "IoT and sensor integration",
+                            "Process automation (RPA)"
+                        ],
+                        questions: [
+                            "What real-time metrics do you monitor daily?",
+                            "Are you using predictive analytics for demand planning?",
+                            "Do your field teams have mobile apps for operations?",
+                            "Are you using IoT devices for tracking or monitoring?",
+                            "What manual processes have you automated using RPA?"
+                        ]
+                    }
+                ],
+                founderCEO: [
+                    {
+                        area: "Strategic",
+                        icon: "🎯",
+                        painPoints: [
+                            "Supply chain as competitive advantage",
+                            "Build vs. partner decisions for logistics",
+                            "Capital allocation for supply chain",
+                            "Omnichannel strategy execution",
+                            "Sustainability and ESG commitments"
+                        ],
+                        questions: [
+                            "How is supply chain a competitive differentiator for you?",
+                            "What is your philosophy on owned vs. partnered logistics?",
+                            "What percentage of capex goes into supply chain?",
+                            "What is your omnichannel vision for the next 3 years?",
+                            "What are your sustainability commitments in operations?"
+                        ]
+                    },
+                    {
+                        area: "Financial",
+                        icon: "💰",
+                        painPoints: [
+                            "Working capital optimization",
+                            "Supply chain cost to revenue ratio",
+                            "Asset-light vs. asset-heavy model",
+                            "ROI on supply chain investments",
+                            "Cost reduction without quality impact"
+                        ],
+                        questions: [
+                            "How much working capital is tied up in your supply chain?",
+                            "What is your total supply chain cost as a percentage of revenue?",
+                            "Are you moving towards asset-light or asset-heavy model?",
+                            "What ROI do you expect from supply chain investments?",
+                            "Where do you see the biggest opportunity for cost savings?"
+                        ]
+                    },
+                    {
+                        area: "Growth",
+                        icon: "📈",
+                        painPoints: [
+                            "Supply chain readiness for scale",
+                            "Geographic expansion enablement",
+                            "New category or channel launches",
+                            "Acquisition integration",
+                            "International expansion logistics"
+                        ],
+                        questions: [
+                            "Can your supply chain handle 2x-3x growth?",
+                            "What new geographies are you planning to enter?",
+                            "Are you launching new product categories or channels?",
+                            "Do you have plans for acquisitions that need integration?",
+                            "Are you considering international expansion?"
+                        ]
+                    },
+                    {
+                        area: "Technology",
+                        icon: "💻",
+                        painPoints: [
+                            "Digital transformation roadmap",
+                            "Technology as competitive moat",
+                            "Build vs. buy for tech platforms",
+                            "Data-driven decision making",
+                            "Innovation and emerging tech adoption"
+                        ],
+                        questions: [
+                            "What is your supply chain digital transformation roadmap?",
+                            "How is technology creating competitive advantage?",
+                            "What is your approach to build vs. buy for technology?",
+                            "How data-driven are your supply chain decisions?",
+                            "What emerging technologies are you evaluating (AI, blockchain, etc.)?"
+                        ]
+                    }
+                ],
+                ecommerceHead: [
+                    {
+                        area: "Warehouse Operations",
+                        icon: "📦",
+                        painPoints: [
+                            "Marketplace compliance and audits",
+                            "SKU proliferation management",
+                            "Promotional inventory planning",
+                            "Fast-moving vs. slow-moving SKU balance",
+                            "Product launch logistics"
+                        ],
+                        questions: [
+                            "How do you manage marketplace compliance requirements?",
+                            "How many active SKUs do you currently manage?",
+                            "How do you plan inventory for big sales events?",
+                            "What is your fast-moving SKU percentage?",
+                            "How quickly can you launch new products to market?"
+                        ]
+                    },
+                    {
+                        area: "Fulfillment",
+                        icon: "📮",
+                        painPoints: [
+                            "Multi-marketplace orchestration",
+                            "Prime/Plus program requirements",
+                            "Quick commerce preparedness",
+                            "International marketplace expansion",
+                            "Private label vs. marketplace brand dynamics"
+                        ],
+                        questions: [
+                            "How many marketplaces do you currently sell on?",
+                            "Are you part of Amazon Prime or Flipkart Plus programs?",
+                            "Are you ready for 10-30 minute delivery commitments?",
+                            "Are you selling internationally through marketplaces?",
+                            "What is the split between your brand and marketplace brands?"
+                        ]
+                    },
+                    {
+                        area: "Last Mile Delivery",
+                        icon: "🚚",
+                        painPoints: [
+                            "Marketplace delivery SLA pressure",
+                            "Customer rating and feedback management",
+                            "Packaging and unboxing experience",
+                            "Returns rate reduction",
+                            "Serviceability expansion"
+                        ],
+                        questions: [
+                            "What are your delivery SLA adherence rates?",
+                            "What is your current marketplace seller rating?",
+                            "How important is unboxing experience for your brand?",
+                            "What is your returns rate and how does it compare to category average?",
+                            "Which pin codes would you like to start servicing?"
+                        ]
+                    },
+                    {
+                        area: "Technology",
+                        icon: "💻",
+                        painPoints: [
+                            "Unified commerce platform needs",
+                            "Marketplace analytics and insights",
+                            "Dynamic pricing and promotion management",
+                            "Customer data platform integration",
+                            "Marketing attribution and ROI"
+                        ],
+                        questions: [
+                            "Can you manage all channels from one platform?",
+                            "What marketplace insights do you currently lack?",
+                            "How do you manage pricing across marketplaces?",
+                            "Do you have a unified view of customer data?",
+                            "Can you attribute sales to specific marketing campaigns?"
+                        ]
+                    }
+                ]
+            },
+            A: {
+                vpSupplyChain: [
+                    {
+                        area: "Warehouse Operations",
+                        icon: "📦",
+                        painPoints: [
+                            "Network optimization at scale (10+ locations)",
+                            "Automation and robotics deployment",
+                            "Sustainability and green warehousing",
+                            "Strategic warehouse location planning",
+                            "Vendor consolidation and strategic partnerships"
+                        ],
+                        questions: [
+                            "How many warehouse locations do you operate?",
+                            "What level of automation have you implemented?",
+                            "What are your carbon footprint reduction targets?",
+                            "How do you evaluate new warehouse location decisions?",
+                            "Are you looking to consolidate or expand your 3PL partnerships?"
+                        ]
+                    },
+                    {
+                        area: "Fulfillment",
+                        icon: "📮",
+                        painPoints: [
+                            "Pan-India and Tier 2/3 city coverage",
+                            "Same-day and next-day delivery at scale",
+                            "Omnichannel fulfillment complexity",
+                            "Premium vs. economy fulfillment tiers",
+                            "Circular economy and reverse logistics"
+                        ],
+                        questions: [
+                            "What is your current pin code coverage?",
+                            "What percentage of orders are same-day or next-day delivery?",
+                            "How do you manage inventory for online, offline, and D2C channels?",
+                            "Do you offer differentiated fulfillment service levels?",
+                            "How are you addressing circular economy and refurbishment?"
+                        ]
+                    },
+                    {
+                        area: "Mid-Mile & First Mile",
+                        icon: "🛣️",
+                        painPoints: [
+                            "Dedicated transportation fleet strategy",
+                            "Milk run and consolidation optimization",
+                            "Inter-regional transfer efficiency",
+                            "Supplier collaboration and OTIF",
+                            "Transportation Management System sophistication"
+                        ],
+                        questions: [
+                            "Do you operate your own fleet for inter-warehouse transfers?",
+                            "How do you optimize milk runs and consolidation?",
+                            "What is your average inter-regional transfer time?",
+                            "What is your supplier on-time, in-full (OTIF) percentage?",
+                            "What TMS are you using and what capabilities are missing?"
+                        ]
+                    },
+                    {
+                        area: "Last Mile Delivery",
+                        icon: "🚚",
+                        painPoints: [
+                            "Strategic carrier partnerships and SLAs",
+                            "White-glove and installation services",
+                            "Returns and exchange policy complexity",
+                            "Customer experience differentiation",
+                            "Environmental impact of deliveries"
+                        ],
+                        questions: [
+                            "How many strategic carrier partnerships do you manage?",
+                            "Do you offer installation or white-glove delivery services?",
+                            "What is your returns and exchange policy?",
+                            "How do you differentiate delivery experience from competitors?",
+                            "What initiatives are you taking for sustainable last mile?"
+                        ]
+                    },
+                    {
+                        area: "Technology",
+                        icon: "💻",
+                        painPoints: [
+                            "Enterprise-grade supply chain platform",
+                            "Advanced analytics, AI/ML, and optimization",
+                            "Supply chain digital twin",
+                            "Blockchain for traceability",
+                            "Integration with global systems"
+                        ],
+                        questions: [
+                            "What is your core supply chain technology platform?",
+                            "How are you using AI/ML in supply chain operations?",
+                            "Have you built a digital twin of your supply chain?",
+                            "Are you exploring blockchain for traceability?",
+                            "How do you integrate with global or enterprise systems?"
+                        ]
+                    }
+                ],
+                chiefOperationsOfficer: [
+                    {
+                        area: "Warehouse Operations",
+                        icon: "📦",
+                        painPoints: [
+                            "Labor cost inflation and productivity",
+                            "Multi-category and multi-format complexity",
+                            "Quality and compliance at scale",
+                            "Warehouse safety and employee wellbeing",
+                            "Future of work and automation"
+                        ],
+                        questions: [
+                            "How are you managing labor cost increases?",
+                            "How many product categories and formats do you handle?",
+                            "How do you ensure quality and compliance across operations?",
+                            "What is your warehouse safety incident rate?",
+                            "What is your vision for automation and workforce evolution?"
+                        ]
+                    },
+                    {
+                        area: "Fulfillment",
+                        icon: "📮",
+                        painPoints: [
+                            "Perfect order fulfillment rate",
+                            "Peak capacity planning and execution",
+                            "Multi-node inventory optimization",
+                            "Service level vs. cost trade-offs",
+                            "Resilience and risk management"
+                        ],
+                        questions: [
+                            "What is your perfect order fulfillment percentage?",
+                            "How do you plan and execute peak season operations?",
+                            "How do you optimize inventory across your network?",
+                            "How do you balance service levels and cost efficiency?",
+                            "What supply chain risks keep you up at night?"
+                        ]
+                    },
+                    {
+                        area: "Mid-Mile & First Mile",
+                        icon: "🛣️",
+                        painPoints: [
+                            "End-to-end supply chain visibility",
+                            "Supplier collaboration and VMI",
+                            "Transportation cost optimization at scale",
+                            "Network resilience and redundancy",
+                            "Compliance and documentation"
+                        ],
+                        questions: [
+                            "Do you have end-to-end visibility from supplier to customer?",
+                            "Do you have VMI (Vendor Managed Inventory) arrangements?",
+                            "What is your transportation cost per unit?",
+                            "How do you build resilience into your supply chain?",
+                            "How do you manage compliance and documentation?"
+                        ]
+                    },
+                    {
+                        area: "Last Mile Delivery",
+                        icon: "🚚",
+                        painPoints: [
+                            "On-time delivery performance",
+                            "First-time delivery success rate",
+                            "Customer experience and NPS",
+                            "Cash collection and reconciliation",
+                            "Reverse logistics at scale"
+                        ],
+                        questions: [
+                            "What is your on-time delivery percentage?",
+                            "What is your first-attempt delivery success rate?",
+                            "What is your customer NPS for delivery?",
+                            "How do you manage COD collection and reconciliation?",
+                            "What is your returns processing cost per unit?"
+                        ]
+                    },
+                    {
+                        area: "Technology",
+                        icon: "💻",
+                        painPoints: [
+                            "Operational dashboards and control tower",
+                            "Predictive maintenance and IoT",
+                            "Workforce management systems",
+                            "Exception management and alerts",
+                            "Continuous improvement and optimization"
+                        ],
+                        questions: [
+                            "What operational metrics do you monitor in real-time?",
+                            "Are you using predictive maintenance for equipment?",
+                            "How do you manage and schedule your workforce?",
+                            "How do you identify and resolve operational exceptions?",
+                            "What continuous improvement methodologies do you use?"
+                        ]
+                    }
+                ],
+                ctoChiefDigitalOfficer: [
+                    {
+                        area: "Technology Strategy",
+                        icon: "🎯",
+                        painPoints: [
+                            "Legacy system modernization",
+                            "Cloud migration and SaaS adoption",
+                            "Microservices and API architecture",
+                            "Technology debt reduction",
+                            "Innovation and R&D roadmap"
+                        ],
+                        questions: [
+                            "What legacy systems are you looking to modernize?",
+                            "What is your cloud vs. on-premise strategy?",
+                            "Are you moving to microservices architecture?",
+                            "How are you managing technology debt?",
+                            "What innovation projects are you investing in?"
+                        ]
+                    },
+                    {
+                        area: "Data & Analytics",
+                        icon: "📊",
+                        painPoints: [
+                            "Data lake and data warehouse strategy",
+                            "Real-time analytics and streaming",
+                            "ML/AI model deployment and governance",
+                            "Data quality and master data management",
+                            "Self-service analytics enablement"
+                        ],
+                        questions: [
+                            "What is your data infrastructure strategy?",
+                            "Do you have real-time analytics capabilities?",
+                            "How many AI/ML models are in production?",
+                            "How do you ensure data quality and governance?",
+                            "Can business users access data self-service?"
+                        ]
+                    },
+                    {
+                        area: "Integration & Platforms",
+                        icon: "🔗",
+                        painPoints: [
+                            "Enterprise integration complexity",
+                            "API management and monetization",
+                            "Partner ecosystem integration",
+                            "EDI and B2B integration",
+                            "Low-code/no-code adoption"
+                        ],
+                        questions: [
+                            "How many system integrations do you manage?",
+                            "Do you have an API management platform?",
+                            "How do you integrate with partners and vendors?",
+                            "Are you still using EDI for B2B transactions?",
+                            "Are you enabling citizen developers with low-code platforms?"
+                        ]
+                    },
+                    {
+                        area: "Emerging Technologies",
+                        icon: "🚀",
+                        painPoints: [
+                            "AI/ML for supply chain optimization",
+                            "Blockchain for traceability and trust",
+                            "IoT and edge computing",
+                            "Computer vision for quality inspection",
+                            "Autonomous vehicles and drones"
+                        ],
+                        questions: [
+                            "Where are you applying AI/ML in supply chain?",
+                            "Are you evaluating blockchain use cases?",
+                            "What IoT use cases have you deployed?",
+                            "Are you using computer vision for operations?",
+                            "What is your view on autonomous delivery?"
+                        ]
+                    },
+                    {
+                        area: "Security & Compliance",
+                        icon: "🔒",
+                        painPoints: [
+                            "Cybersecurity and threat management",
+                            "Data privacy and GDPR compliance",
+                            "Disaster recovery and business continuity",
+                            "Access control and identity management",
+                            "Third-party risk management"
+                        ],
+                        questions: [
+                            "What cybersecurity incidents have you faced?",
+                            "How do you ensure data privacy compliance?",
+                            "What is your disaster recovery RTO and RPO?",
+                            "How do you manage user access and identity?",
+                            "How do you assess third-party technology risks?"
+                        ]
+                    }
+                ],
+                founderCEO: [
+                    {
+                        area: "Strategic Priorities",
+                        icon: "🎯",
+                        painPoints: [
+                            "Supply chain as core competency vs. outsourcing",
+                            "Profitability improvement through supply chain",
+                            "Market expansion and geographic growth",
+                            "New business model innovation",
+                            "Mergers, acquisitions, and integration"
+                        ],
+                        questions: [
+                            "Is supply chain a core competency or support function?",
+                            "How much can supply chain contribute to profitability improvement?",
+                            "What geographies are you targeting for expansion?",
+                            "Are you exploring new business models (D2C, subscription, etc.)?",
+                            "Are you considering M&A and how will supply chain integrate?"
+                        ]
+                    },
+                    {
+                        area: "Financial Performance",
+                        icon: "💰",
+                        painPoints: [
+                            "Working capital optimization at scale",
+                            "Supply chain ROI and ROIC improvement",
+                            "Cash conversion cycle reduction",
+                            "Cost-to-serve optimization",
+                            "Unit economics improvement"
+                        ],
+                        questions: [
+                            "What is your working capital as a percentage of revenue?",
+                            "What ROI do you expect from supply chain investments?",
+                            "What is your current cash conversion cycle?",
+                            "Do you track cost-to-serve by customer or channel?",
+                            "How can supply chain improve unit economics?"
+                        ]
+                    },
+                    {
+                        area: "Competitive Differentiation",
+                        icon: "🏆",
+                        painPoints: [
+                            "Supply chain as competitive moat",
+                            "Customer experience differentiation",
+                            "Speed to market for new products",
+                            "Sustainability as brand value",
+                            "Innovation and agility"
+                        ],
+                        questions: [
+                            "How does supply chain create competitive advantage?",
+                            "How do you differentiate customer experience?",
+                            "How quickly can you launch new products to market?",
+                            "How important is sustainability to your brand?",
+                            "How agile is your supply chain to market changes?"
+                        ]
+                    },
+                    {
+                        area: "Organization & Talent",
+                        icon: "👥",
+                        painPoints: [
+                            "Supply chain leadership and talent",
+                            "Build vs. partner for capabilities",
+                            "Organization design and structure",
+                            "Culture of operational excellence",
+                            "Succession planning for key roles"
+                        ],
+                        questions: [
+                            "Do you have strong supply chain leadership in place?",
+                            "Where should you build internal capability vs. partner?",
+                            "How is your supply chain organization structured?",
+                            "What is your approach to operational excellence?",
+                            "How do you ensure continuity in critical supply chain roles?"
+                        ]
+                    },
+                    {
+                        area: "Risk & Resilience",
+                        icon: "🛡️",
+                        painPoints: [
+                            "Supply chain risk assessment",
+                            "Business continuity planning",
+                            "Geopolitical and regulatory risks",
+                            "Climate and environmental risks",
+                            "Technology and cybersecurity risks"
+                        ],
+                        questions: [
+                            "How do you assess and manage supply chain risks?",
+                            "What is your business continuity plan?",
+                            "How do you navigate geopolitical uncertainties?",
+                            "What climate risks does your supply chain face?",
+                            "How do you protect against cyber threats?"
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // Persona mappings
+        const personasByCategory = {
+            D: [
+                { id: 'founders', label: 'Founders' },
+                { id: 'directors', label: 'Directors' }
+            ],
+            C: [
+                { id: 'founders', label: 'Founders' },
+                { id: 'directors', label: 'Directors' },
+                { id: 'ecommerceHead', label: 'Ecommerce Head' }
+            ],
+            B: [
+                { id: 'vpSupplyChain', label: 'VP Supply Chain' },
+                { id: 'directorOperations', label: 'Director Operations' },
+                { id: 'founderCEO', label: 'Founder/CEO' },
+                { id: 'ecommerceHead', label: 'Ecommerce Head' }
+            ],
+            A: [
+                { id: 'vpSupplyChain', label: 'VP Supply Chain' },
+                { id: 'chiefOperationsOfficer', label: 'Chief Operations Officer' },
+                { id: 'ctoChiefDigitalOfficer', label: 'CTO/Chief Digital Officer' },
+                { id: 'founderCEO', label: 'Founder/CEO' }
+            ]
+        };
+
+        // Usage tracking
+        let usageData = {
+            scenariosViewed: 0,
+            painPointsLogged: [],
+            sessions: [],
+            currentSession: null
+        };
+
+        // Load saved data
+        function loadUsageData() {
+            const saved = localStorage.getItem('edgistifyUsageData');
+            if (saved) {
+                usageData = JSON.parse(saved);
+                updateStats();
+                updateActivityLog();
+            }
+        }
+
+        // Save data
+        function saveUsageData() {
+            localStorage.setItem('edgistifyUsageData', JSON.stringify(usageData));
+        }
+
+        // Update category selection
+        document.querySelectorAll('input[name="category"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                updatePersonaOptions(this.value);
+            });
+        });
+
+        // Update persona options based on category
+        function updatePersonaOptions(category) {
+            const personaContainer = document.getElementById('personaOptions');
+            personaContainer.innerHTML = '';
+            
+            const personas = personasByCategory[category];
+            personas.forEach(persona => {
+                const option = document.createElement('div');
+                option.className = 'radio-option';
+                option.innerHTML = `
+                    <input type="radio" id="persona-${persona.id}" name="persona" value="${persona.id}">
+                    <label for="persona-${persona.id}">${persona.label}</label>
+                `;
+                personaContainer.appendChild(option);
+            });
+        }
+
+        // Load scenario
+        function loadScenario() {
+            const category = document.querySelector('input[name="category"]:checked');
+            const persona = document.querySelector('input[name="persona"]:checked');
+            
+            if (!category || !persona) {
+                alert('Please select both category and persona');
+                return;
+            }
+
+            const data = painPointData[category.value][persona.value];
+            
+            if (!data || data.length === 0) {
+                document.getElementById('scenarioContent').innerHTML = `
+                    <div class="empty-state">
+                        <h3>No data available for this combination</h3>
+                        <p>This scenario is being developed. Please try another combination.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Track scenario view
+            usageData.scenariosViewed++;
+            const viewEvent = {
+                timestamp: new Date().toISOString(),
+                category: category.value,
+                persona: persona.value
+            };
+            usageData.sessions.push(viewEvent);
+            usageData.currentSession = viewEvent;
+            saveUsageData();
+            updateStats();
+            updateActivityLog();
+
+            // Render scenario
+            let html = '';
+            data.forEach(section => {
+                html += `
+                    <div class="pain-point-section">
+                        <div class="area-title">
+                            <span class="area-icon">${section.icon}</span>
+                            ${section.area}
+                        </div>
+                        
+                        <div class="pain-points-list">
+                            <h4>🔴 Common Pain Points:</h4>
+                            <ul>
+                                ${section.painPoints.map(p => `<li>${p}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div class="questions-list">
+                            <h4>❓ Probing Questions:</h4>
+                            <ul>
+                                ${section.questions.map((q, idx) => `
+                                    <li onclick="logPainPoint('${section.area}', '${q.replace(/'/g, "\\'")}')">
+                                        ${q}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('scenarioContent').innerHTML = html;
+        }
+
+        // Log pain point when question is clicked
+        function logPainPoint(area, question) {
+            if (!usageData.currentSession) return;
+
+            const painPoint = {
+                timestamp: new Date().toISOString(),
+                sessionId: usageData.sessions.length - 1,
+                category: usageData.currentSession.category,
+                persona: usageData.currentSession.persona,
+                area: area,
+                question: question
+            };
+
+            usageData.painPointsLogged.push(painPoint);
+            saveUsageData();
+            updateStats();
+            updateActivityLog();
+
+            // Visual feedback
+            const clickedElement = event.target;
+            clickedElement.style.background = '#C3F4D7';
+            setTimeout(() => {
+                clickedElement.style.background = '';
+            }, 1000);
+        }
+
+        // Update statistics
+        function updateStats() {
+            document.getElementById('totalScenarios').textContent = usageData.scenariosViewed;
+            document.getElementById('painPointsLogged').textContent = usageData.painPointsLogged.length;
+            document.getElementById('sessionsCount').textContent = usageData.sessions.length;
+        }
+
+        // Update activity log
+        function updateActivityLog() {
+            const logContainer = document.getElementById('activityLog');
+            
+            if (usageData.painPointsLogged.length === 0) {
+                logContainer.innerHTML = '<p class="no-data">No activity yet</p>';
+                return;
+            }
+
+            const recentLogs = usageData.painPointsLogged.slice(-5).reverse();
+            
+            logContainer.innerHTML = recentLogs.map(log => `
+                <div class="log-entry">
+                    <div class="log-entry-header">
+                        <span class="log-entry-category">
+                            <span class="badge badge-category-${log.category.toLowerCase()}">${log.category}</span>
+                            ${log.area}
+                        </span>
+                        <span class="log-entry-time">${new Date(log.timestamp).toLocaleTimeString()}</span>
+                    </div>
+                    <div class="log-entry-pain">${log.question}</div>
+                </div>
+            `).join('');
+        }
+
+        // Reset form
+        function resetForm() {
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            document.getElementById('personaOptions').innerHTML = '<p class="no-data">Please select a category first</p>';
+            document.getElementById('scenarioContent').innerHTML = `
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                    </svg>
+                    <h3>Select a category and persona to begin</h3>
+                    <p>Choose the prospect's client category and their role to see relevant pain points and probing questions</p>
+                </div>
+            `;
+        }
+
+        // Export usage data
+        function exportData() {
+            const dataStr = JSON.stringify(usageData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `edgistify-usage-data-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+        }
+
+        // Initialize
+        loadUsageData();
+    </script>
+</body>
+</html>
